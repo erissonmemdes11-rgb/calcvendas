@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Calculadora gratuita para vendedores da Shopee e Mercado Livre. Calcule margem de lucro, preço ideal, break-even e simule cenários de venda.">
+<meta name="keywords" content="calculadora shopee, calculadora mercado livre, margem de lucro, preço ideal, taxas shopee, comissão mercado livre">
+<meta name="author" content="CalcVendas">
+<meta name="theme-color" content="#EE4D2D">
+<meta property="og:title" content="CalcVendas — Calculadora para Vendedores Shopee & Mercado Livre">
+<meta property="og:description" content="Descubra sua margem real, calcule o preço ideal e simule cenários de venda. Gratuito e atualizado com as taxas de 2026.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<title>CalcVendas — Calculadora Shopee & Mercado Livre 2026</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--shopee:#EE4D2D;--shopee-light:#FFF0ED;--shopee-dark:#C93A1E;--ml:#FFE600;--ml-dark:#3483FA;--ml-light:#F0F5FF;--green:#00B86B;--green-light:#E6F9F1;--red:#FF4757;--red-light:#FFF0F1;--bg:#F4F5F7;--card:#FFFFFF;--text:#1A1D23;--muted:#6B7280;--border:#E5E7EB;--shadow:0 2px 12px rgba(0,0,0,0.07);--shadow-lg:0 8px 32px rgba(0,0,0,0.12);--radius:16px;--radius-sm:10px;--active-color:var(--shopee)}
+[data-theme="dark"]{--bg:#0F1115;--card:#1A1D23;--text:#F3F4F6;--muted:#9CA3AF;--border:#2D3748;--shadow:0 2px 12px rgba(0,0,0,0.3);--shadow-lg:0 8px 32px rgba(0,0,0,0.4)}
+[data-theme="dark"] .platform-header.shopee{background:linear-gradient(135deg,#C93A1E 0%,#EE4D2D 100%)}
+[data-theme="dark"] .platform-header.ml{background:linear-gradient(135deg,#1E6FE0 0%,#3483FA 100%)}
+[data-theme="dark"] input[type="number"]{background:#111318;color:var(--text);border-color:#2D3748}
+[data-theme="dark"] input[type="number"]:focus{background:#0F1115}
+[data-theme="dark"] .nav-tabs{background:#1A1D23}
+[data-theme="dark"] .mode-toggle{background:var(--card)}
+[data-theme="dark"] .anuncio-opt{background:#111318}
+[data-theme="dark"] .anuncio-opt.selected-ml{background:var(--ml-light)}
+[data-theme="dark"] .table-note{background:#111318}
+[data-theme="dark"] thead th{background:#111318}
+[data-theme="dark"] tbody tr:hover{background:#111318}
+[data-theme="dark"] .result-block.neutral{background:#111318}
+[data-theme="dark"] .status-bar.neutro{background:#111318}
+[data-theme="dark"] .ferr-card{background:rgba(255,255,255,0.04)}
+[data-theme="dark"] .ferr-card:hover{background:rgba(255,255,255,0.07)}
+[data-theme="dark"] .ferr-comissao{background:rgba(255,255,255,0.04)}
+body{font-family:'Sora',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background .3s,color .3s}
+nav{background:var(--card);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(0,0,0,0.06);transition:background .3s,border-color .3s}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--text)}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,var(--shopee),var(--ml-dark));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.nav-tabs{display:flex;gap:4px;background:var(--bg);padding:4px;border-radius:12px;transition:background .3s}
+.nav-tab{padding:8px 18px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;border:none;background:transparent;color:var(--muted);transition:all .2s;font-family:'Sora',sans-serif}
+.nav-tab.active-shopee{background:var(--shopee);color:white}
+.nav-tab.active-ml{background:var(--ml-dark);color:white}
+.nav-tab:hover:not(.active-shopee):not(.active-ml){background:var(--card);color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.theme-btn{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .2s;color:var(--muted)}
+.theme-btn:hover{background:var(--bg);color:var(--text)}
+main{max-width:780px;margin:0 auto;padding:32px 20px 60px}
+.platform-header{display:flex;align-items:center;gap:14px;margin-bottom:24px;padding:18px 22px;border-radius:var(--radius);transition:all .3s}
+.platform-header.shopee{background:linear-gradient(135deg,var(--shopee) 0%,#FF6B4A 100%)}
+.platform-header.ml{background:linear-gradient(135deg,var(--ml-dark) 0%,#1E6FE0 100%)}
+.platform-header .ph-icon{font-size:32px}
+.platform-header .ph-info h2{color:white;font-size:22px;font-weight:800}
+.platform-header .ph-info p{color:rgba(255,255,255,0.8);font-size:13px;margin-top:2px}
+.mode-toggle{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--card);border-radius:var(--radius);padding:6px;margin-bottom:20px;box-shadow:var(--shadow);border:1px solid var(--border);transition:background .3s,border-color .3s}
+.mode-btn{padding:14px 16px;border-radius:calc(var(--radius) - 4px);border:none;background:transparent;cursor:pointer;font-family:'Sora',sans-serif;font-weight:600;font-size:14px;color:var(--muted);transition:all .25s;text-align:center}
+.mode-btn span{display:block;font-size:11px;font-weight:400;margin-top:2px;opacity:.7}
+.mode-btn.active{color:white;box-shadow:0 2px 10px rgba(0,0,0,0.15)}
+.mode-btn.active.shopee{background:var(--shopee)}
+.mode-btn.active.ml{background:var(--ml-dark)}
+.card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);transition:background .3s,border-color .3s}
+.card-title{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin-bottom:20px}
+.step-badge{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0}
+.badge-shopee{background:var(--shopee)}
+.badge-ml{background:var(--ml-dark)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid.single{grid-template-columns:1fr}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.field-hint{font-size:11px;color:var(--muted);font-weight:400;margin-top:-4px}
+.input-wrap{position:relative;display:flex;align-items:center}
+.input-prefix{position:absolute;left:14px;font-size:13px;font-weight:600;color:var(--muted);pointer-events:none;font-family:'JetBrains Mono',monospace}
+.input-suffix{position:absolute;right:14px;font-size:13px;font-weight:600;color:var(--muted);pointer-events:none;font-family:'JetBrains Mono',monospace}
+input[type="number"]{width:100%;padding:13px 14px 13px 34px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:500;color:var(--text);background:var(--bg);transition:all .2s;outline:none}
+input[type="number"].suffix-input{padding-right:36px;padding-left:14px}
+input[type="number"]:focus{border-color:var(--active-color,var(--shopee));background:var(--card);box-shadow:0 0 0 3px rgba(238,77,45,0.08)}
+input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none}
+input[type="number"].error{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,71,87,0.1)}
+input[type="number"].error:focus{border-color:var(--red)}
+.field-error{font-size:11px;color:var(--red);font-weight:500;display:none;margin-top:2px}
+.field-error.show{display:block}
+.optional-toggle{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:16px;user-select:none}
+.optional-toggle .arrow{transition:transform .2s}
+.optional-toggle.open .arrow{transform:rotate(90deg)}
+.optional-section{display:none}
+.optional-section.open{display:block}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-label{font-size:13px;font-weight:500}
+.toggle-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.toggle{position:relative;width:40px;height:22px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:var(--border);border-radius:11px;cursor:pointer;transition:.2s}
+.toggle-slider::before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s;box-shadow:0 1px 4px rgba(0,0,0,0.2)}
+.toggle input:checked + .toggle-slider{background:var(--active-color,var(--shopee))}
+.toggle input:checked + .toggle-slider::before{transform:translateX(18px)}
+.btn-calc{width:100%;padding:16px;border:none;border-radius:var(--radius-sm);font-family:'Sora',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px}
+.btn-calc.shopee{background:var(--shopee);color:white}
+.btn-calc.shopee:hover{background:var(--shopee-dark);transform:translateY(-1px);box-shadow:0 4px 16px rgba(238,77,45,0.35)}
+.btn-calc.ml{background:var(--ml-dark);color:white}
+.btn-calc.ml:hover{background:#1a6ee0;transform:translateY(-1px);box-shadow:0 4px 16px rgba(52,131,250,0.35)}
+.btn-clear{width:100%;padding:12px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:transparent;font-family:'Sora',sans-serif;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:all .2s}
+.btn-clear:hover{background:var(--bg);color:var(--text)}
+.results-card{background:var(--card);border-radius:var(--radius);padding:24px;margin-bottom:16px;box-shadow:var(--shadow);border:2px solid var(--border);display:none;animation:fadeIn .35s ease;transition:background .3s,border-color .3s}
+.results-card.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.result-title{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:16px}
+.result-hero{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.result-block{padding:16px;border-radius:var(--radius-sm);display:flex;flex-direction:column;gap:4px}
+.result-block.green{background:var(--green-light);border:1.5px solid #00B86B30}
+.result-block.red{background:var(--red-light);border:1.5px solid #FF475730}
+.result-block.blue{background:var(--ml-light);border:1.5px solid #3483FA30}
+.result-block.orange{background:var(--shopee-light);border:1.5px solid #EE4D2D30}
+.result-block.neutral{background:var(--bg);border:1.5px solid var(--border)}
+.result-label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.result-value{font-family:'JetBrains Mono',monospace;font-size:22px;font-weight:700;color:var(--text)}
+.result-value.positive{color:var(--green)}
+.result-value.negative{color:var(--red)}
+.result-sub{font-size:11px;color:var(--muted)}
+.breakdown{border-top:1px solid var(--border);padding-top:16px;margin-top:4px}
+.breakdown-title{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.breakdown-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:13px;border-bottom:1px dashed var(--border)}
+.breakdown-row:last-child{border-bottom:none}
+.breakdown-row .br-label{color:var(--muted)}
+.breakdown-row .br-val{font-family:'JetBrains Mono',monospace;font-weight:600}
+.breakdown-row .br-val.neg{color:var(--red)}
+.breakdown-row .br-val.pos{color:var(--green)}
+.breakdown-row.total{font-weight:700;font-size:14px}
+.breakdown-row.total .br-label{color:var(--text)}
+.status-bar{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:var(--radius-sm);margin-top:14px;font-size:13px;font-weight:600}
+.status-bar.lucro{background:var(--green-light);color:#007A48;border:1px solid #00B86B30}
+.status-bar.prejuizo{background:var(--red-light);color:#C0002A;border:1px solid #FF475730}
+.status-bar.neutro{background:var(--bg);color:var(--muted);border:1px solid var(--border)}
+.simulation-card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);display:none;transition:background .3s,border-color .3s}
+.simulation-card.show{display:block}
+.sim-title{font-size:14px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sim-slider-wrap{margin-bottom:16px}
+.sim-slider-wrap label{font-size:12px;font-weight:600;color:var(--muted);display:block;margin-bottom:8px}
+.sim-slider{-webkit-appearance:none;width:100%;height:6px;border-radius:3px;background:var(--border);outline:none}
+.sim-slider::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--active-color,var(--shopee));cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,0.2)}
+.sim-values{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sim-val-box{background:var(--bg);border-radius:var(--radius-sm);padding:12px;text-align:center;border:1px solid var(--border)}
+.sim-val-box .sv-label{font-size:10px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.sim-val-box .sv-value{font-family:'JetBrains Mono',monospace;font-size:16px;font-weight:700;color:var(--text);margin-top:4px}
+.sim-val-box .sv-value.pos{color:var(--green)}
+.sim-val-box .sv-value.neg{color:var(--red)}
+.history-card{background:var(--card);border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);display:none;transition:background .3s,border-color .3s}
+.history-card.show{display:block}
+.history-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.history-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.history-clear{font-size:11px;color:var(--red);background:none;border:none;cursor:pointer;font-weight:600;font-family:'Sora',sans-serif}
+.history-clear:hover{text-decoration:underline}
+.history-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--radius-sm);background:var(--bg);margin-bottom:8px;border:1px solid var(--border);cursor:pointer;transition:all .15s}
+.history-item:hover{transform:translateX(2px);border-color:var(--active-color,var(--shopee))}
+.history-item:last-child{margin-bottom:0}
+.history-info{display:flex;flex-direction:column;gap:2px}
+.history-plat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.history-plat.shopee{color:var(--shopee)}
+.history-plat.ml{color:var(--ml-dark)}
+.history-mode{font-size:11px;color:var(--muted)}
+.history-val{font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600}
+.history-val.pos{color:var(--green)}
+.history-val.neg{color:var(--red)}
+.history-empty{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.export-bar{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.export-btn{flex:1;min-width:120px;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--border);background:var(--bg);font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:var(--text);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.export-btn:hover{background:var(--card);border-color:var(--active-color,var(--shopee))}
+.table-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);margin-bottom:16px;transition:background .3s,border-color .3s}
+.table-header{padding:16px 20px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border)}
+.table-header h3{font-size:14px;font-weight:700}
+.badge-new{background:#FF4757;color:white;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+table{width:100%;border-collapse:collapse}
+thead th{background:var(--bg);padding:10px 16px;text-align:left;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;transition:background .3s}
+thead th:not(:first-child){text-align:center}
+tbody tr{border-bottom:1px solid var(--border);transition:background .15s}
+tbody tr:last-child{border-bottom:none}
+tbody tr:hover{background:var(--bg)}
+tbody td{padding:11px 16px;font-size:13px}
+tbody td:not(:first-child){text-align:center;font-family:'JetBrains Mono',monospace;font-weight:500}
+.tag-comissao{background:var(--shopee-light);color:var(--shopee-dark);padding:2px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.tag-comissao.ml{background:var(--ml-light);color:var(--ml-dark)}
+.tag-fixa{background:#F3F4F6;color:var(--text);padding:2px 8px;border-radius:6px;font-size:12px;font-weight:600}
+[data-theme="dark"] .tag-fixa{background:#2D3748;color:var(--text)}
+.table-note{padding:10px 16px;font-size:11px;color:var(--muted);background:var(--bg);transition:background .3s}
+.platform-section{display:none}
+.platform-section.active{display:block}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:var(--text);color:white;padding:12px 24px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;box-shadow:var(--shadow-lg);z-index:1000;opacity:0;transition:all .3s ease;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.anuncio-opt{border:2px solid var(--border);border-radius:10px;padding:12px 8px;text-align:center;transition:all .2s;background:var(--bg);cursor:pointer}
+.anuncio-opt.selected-ml{border-color:var(--ml-dark);background:var(--ml-light)}
+.anuncio-opt:hover{border-color:var(--ml-dark)}
+.ferr-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:12px;transition:all .25s}
+.ferr-card:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.2);transform:translateY(-2px)}
+.ferr-header{display:flex;align-items:center;gap:12px}
+.ferr-icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.ferr-name{color:white;font-size:15px;font-weight:700}
+.ferr-badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;font-weight:700;margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
+.ferr-desc{color:#9CA3AF;font-size:12px;line-height:1.6;flex:1}
+.ferr-comissao{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:600;color:#D1FAE5}
+.ferr-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;font-family:'Sora',sans-serif;font-size:13px;font-weight:700;text-decoration:none;transition:all .2s;flex-wrap:wrap}
+.ferr-btn:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,0.3)}
+.ferr-tag{background:rgba(0,0,0,0.2);padding:2px 7px;border-radius:5px;font-size:10px;font-weight:600}
+@media(max-width:520px){
+.form-grid{grid-template-columns:1fr}
+.result-hero{grid-template-columns:1fr}
+.result-hero .result-block[style*="span 2"]{grid-column:span 1!important}
+.sim-values{grid-template-columns:1fr}
+nav{padding:0 16px}
+.logo span{display:none}
+.nav-tab{padding:8px 12px;font-size:12px}
+.export-bar{flex-direction:column}
+.export-btn{width:100%}
+#ferramentas > div > div[style*="grid"]{grid-template-columns:1fr!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">
+    <div class="logo-icon">🧮</div>
+    <span>CalcVendas</span>
+  </div>
+  <div class="nav-actions">
+    <div class="nav-tabs">
+      <button class="nav-tab active-shopee" onclick="switchPlatform('shopee')" aria-label="Calculadora Shopee">🛍️ Shopee</button>
+      <button class="nav-tab" onclick="switchPlatform('ml')" aria-label="Calculadora Mercado Livre">🛒 Mercado Livre</button>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-toggle" title="Alternar tema" aria-label="Alternar entre modo claro e escuro">🌙</button>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ===== SHOPEE ===== -->
+  <div class="platform-section active" id="section-shopee">
+
+    <div class="platform-header shopee">
+      <div class="ph-icon">🛍️</div>
+      <div class="ph-info">
+        <h2>Calculadora Shopee</h2>
+        <p>Descubra sua margem real ou o preço ideal de venda</p>
+      </div>
+    </div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active shopee" id="shopee-btn-margem" onclick="switchMode('shopee','margem')">
+        🧾 Calcular Margem
+        <span>Já sei o preço, quanto sobra?</span>
+      </button>
+      <button class="mode-btn" id="shopee-btn-preco" onclick="switchMode('shopee','preco')">
+        💰 Calcular Preço Ideal
+        <span>Qual preço devo vender?</span>
+      </button>
+    </div>
+
+    <!-- MODO: MARGEM SHOPEE -->
+    <div id="shopee-form-margem">
+      <div class="card">
+        <div class="card-title">
+          <div class="step-badge badge-shopee">1</div>
+          Custos do Produto
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-m-custo">Custo do Produto (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="s-m-custo" placeholder="0,00" min="0" step="0.01" aria-label="Custo do produto" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Quanto pagou no fornecedor</span>
+            <span class="field-error" id="s-m-custo-err">Valor deve ser maior ou igual a zero</span>
+          </div>
+          <div class="field">
+            <label for="s-m-preco">Preço de Venda (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="s-m-preco" placeholder="0,00" min="0" step="0.01" aria-label="Preço de venda" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Por quanto está vendendo</span>
+            <span class="field-error" id="s-m-preco-err">Valor deve ser maior que zero</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="optional-toggle" onclick="toggleOptional('shopee-opt-margem')" role="button" tabindex="0" aria-expanded="false" id="shopee-opt-margem-toggle">
+          <span class="arrow">▶</span>
+          ⚙️ Custos Adicionais (opcional)
+        </div>
+        <div class="optional-section" id="shopee-opt-margem">
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field">
+              <label for="s-m-embalagem">Embalagem (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="s-m-embalagem" placeholder="0,00" min="0" step="0.01" aria-label="Custo de embalagem" oninput="validateNumber(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-m-outros">Outros Custos (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="s-m-outros" placeholder="0,00" min="0" step="0.01" aria-label="Outros custos" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Vendedor CPF (450+ pedidos/90 dias)</div>
+              <div class="toggle-sub">Taxa adicional de R$ 3,00 por venda</div>
+            </div>
+            <label class="toggle" aria-label="Taxa CPF">
+              <input type="checkbox" id="s-m-cpf">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Frete pago pelo vendedor</div>
+              <div class="toggle-sub">Inclua o valor abaixo</div>
+            </div>
+            <label class="toggle" aria-label="Frete pago pelo vendedor">
+              <input type="checkbox" id="s-m-frete-toggle" onchange="toggleFreteField('s-m-frete-wrap')">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="s-m-frete-wrap" style="display:none;margin-top:10px">
+            <div class="field">
+              <label for="s-m-frete">Custo do Frete (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="s-m-frete" placeholder="0,00" min="0" step="0.01" aria-label="Custo do frete" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc shopee" onclick="calcShopee('margem')">🧾 Calcular Minha Margem Agora</button>
+      <button class="btn-clear" onclick="limparShopee('margem')">↺ Limpar</button>
+    </div>
+
+    <!-- MODO: PREÇO IDEAL SHOPEE -->
+    <div id="shopee-form-preco" style="display:none">
+      <div class="card">
+        <div class="card-title">
+          <div class="step-badge badge-shopee">1</div>
+          Custos do Produto
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="s-p-custo">Custo do Produto (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="s-p-custo" placeholder="0,00" min="0" step="0.01" aria-label="Custo do produto" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Quanto pagou no fornecedor</span>
+            <span class="field-error" id="s-p-custo-err">Valor deve ser maior ou igual a zero</span>
+          </div>
+          <div class="field">
+            <label for="s-p-margem">Margem Desejada (%) *</label>
+            <div class="input-wrap">
+              <input type="number" id="s-p-margem" placeholder="0" min="0" max="100" step="0.1" class="suffix-input" aria-label="Margem desejada" oninput="validateNumber(this)">
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="field-hint">Quanto % de lucro quer ter</span>
+            <span class="field-error" id="s-p-margem-err">Valor deve estar entre 0 e 100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="optional-toggle" onclick="toggleOptional('shopee-opt-preco')" role="button" tabindex="0" aria-expanded="false" id="shopee-opt-preco-toggle">
+          <span class="arrow">▶</span>
+          ⚙️ Custos Adicionais (opcional)
+        </div>
+        <div class="optional-section" id="shopee-opt-preco">
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field">
+              <label for="s-p-embalagem">Embalagem (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="s-p-embalagem" placeholder="0,00" min="0" step="0.01" aria-label="Custo de embalagem" oninput="validateNumber(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="s-p-frete">Frete (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="s-p-frete" placeholder="0,00" min="0" step="0.01" aria-label="Custo do frete" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Vendedor CPF (450+ pedidos/90 dias)</div>
+              <div class="toggle-sub">Taxa adicional de R$ 3,00 por venda</div>
+            </div>
+            <label class="toggle" aria-label="Taxa CPF">
+              <input type="checkbox" id="s-p-cpf">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc shopee" onclick="calcShopee('preco')">💰 Calcular Meu Preço Ideal</button>
+      <button class="btn-clear" onclick="limparShopee('preco')">↺ Limpar</button>
+    </div>
+
+    <!-- RESULTADOS SHOPEE -->
+    <div class="results-card" id="shopee-resultado"></div>
+
+    <!-- SIMULAÇÃO SHOPEE -->
+    <div class="simulation-card" id="shopee-simulacao">
+      <div class="sim-title">📊 Simulador: "E se eu mudar o preço?"</div>
+      <div class="sim-slider-wrap">
+        <label>Ajuste o preço de venda: <span id="shopee-sim-valor" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--shopee)"></span></label>
+        <input type="range" class="sim-slider" id="shopee-sim-slider" min="0" max="1000" step="1" oninput="runSimulacao('shopee')">
+      </div>
+      <div class="sim-values">
+        <div class="sim-val-box">
+          <div class="sv-label">Lucro</div>
+          <div class="sv-value" id="shopee-sim-lucro">—</div>
+        </div>
+        <div class="sim-val-box">
+          <div class="sv-label">Margem %</div>
+          <div class="sv-value" id="shopee-sim-margem">—</div>
+        </div>
+        <div class="sim-val-box">
+          <div class="sv-label">Comissão</div>
+          <div class="sv-value" id="shopee-sim-comissao">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO SHOPEE -->
+    <div class="history-card" id="shopee-historico">
+      <div class="history-header">
+        <div class="history-title">🕐 Histórico de Cálculos</div>
+        <button class="history-clear" onclick="clearHistory('shopee')">Limpar</button>
+      </div>
+      <div id="shopee-historico-list"></div>
+    </div>
+
+    <!-- TABELA SHOPEE -->
+    <div class="table-card">
+      <div class="table-header">
+        <span>📊</span>
+        <h3>Tabela de Comissões Shopee 2026</h3>
+        <span class="badge-new">Novo</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Valor do Item</th><th>Comissão %</th><th>Tarifa Fixa</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Até R$ 79,99</td><td><span class="tag-comissao">20%</span></td><td><span class="tag-fixa">R$ 4,00</span></td></tr>
+          <tr><td>R$ 80,00 a R$ 99,99</td><td><span class="tag-comissao">14%</span></td><td><span class="tag-fixa">R$ 16,00</span></td></tr>
+          <tr><td>R$ 100,00 a R$ 199,99</td><td><span class="tag-comissao">14%</span></td><td><span class="tag-fixa">R$ 20,00</span></td></tr>
+          <tr><td>R$ 200,00 a R$ 499,99</td><td><span class="tag-comissao">14%</span></td><td><span class="tag-fixa">R$ 26,00</span></td></tr>
+          <tr><td>Acima de R$ 500,00</td><td><span class="tag-comissao">14%</span></td><td><span class="tag-fixa">R$ 26,00</span></td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">* Vendedores CPF com mais de 450 pedidos em 90 dias pagam R$ 3,00 adicionais por item vendido.</div>
+    </div>
+  </div>
+
+  <!-- ===== MERCADO LIVRE ===== -->
+  <div class="platform-section" id="section-ml">
+
+    <div class="platform-header ml">
+      <div class="ph-icon">🛒</div>
+      <div class="ph-info">
+        <h2>Calculadora Mercado Livre</h2>
+        <p>Calcule sua margem real com as taxas do ML</p>
+      </div>
+    </div>
+
+    <div class="mode-toggle">
+      <button class="mode-btn active ml" id="ml-btn-margem" onclick="switchMode('ml','margem')">
+        🧾 Calcular Margem
+        <span>Já sei o preço, quanto sobra?</span>
+      </button>
+      <button class="mode-btn" id="ml-btn-preco" onclick="switchMode('ml','preco')">
+        💰 Calcular Preço Ideal
+        <span>Qual preço devo vender?</span>
+      </button>
+    </div>
+
+    <!-- MODO: MARGEM ML -->
+    <div id="ml-form-margem">
+      <div class="card">
+        <div class="card-title">
+          <div class="step-badge badge-ml">1</div>
+          Custos do Produto
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ml-m-custo">Custo do Produto (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="ml-m-custo" placeholder="0,00" min="0" step="0.01" aria-label="Custo do produto" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Quanto pagou no fornecedor</span>
+            <span class="field-error" id="ml-m-custo-err">Valor deve ser maior ou igual a zero</span>
+          </div>
+          <div class="field">
+            <label for="ml-m-preco">Preço de Venda (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="ml-m-preco" placeholder="0,00" min="0" step="0.01" aria-label="Preço de venda" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Por quanto está vendendo</span>
+            <span class="field-error" id="ml-m-preco-err">Valor deve ser maior que zero</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">
+          <div class="step-badge badge-ml">2</div>
+          Tipo de Anúncio
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:4px" role="radiogroup" aria-label="Tipo de anúncio">
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-m-tipo" value="classico" checked style="display:none" id="ml-m-classico" aria-label="Anúncio Clássico">
+            <div class="anuncio-opt selected-ml" data-id="ml-m-classico" onclick="selectAnuncio(this)" role="radio" aria-checked="true" tabindex="0">
+              <div style="font-size:18px">📋</div>
+              <div style="font-size:12px;font-weight:700">Clássico</div>
+              <div style="font-size:10px;color:var(--muted)">11%</div>
+            </div>
+          </label>
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-m-tipo" value="premium" style="display:none" id="ml-m-premium" aria-label="Anúncio Premium">
+            <div class="anuncio-opt" data-id="ml-m-premium" onclick="selectAnuncio(this)" role="radio" aria-checked="false" tabindex="0">
+              <div style="font-size:18px">⭐</div>
+              <div style="font-size:12px;font-weight:700">Premium</div>
+              <div style="font-size:10px;color:var(--muted)">17%</div>
+            </div>
+          </label>
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-m-tipo" value="gratis" style="display:none" id="ml-m-gratis" aria-label="Anúncio Grátis">
+            <div class="anuncio-opt" data-id="ml-m-gratis" onclick="selectAnuncio(this)" role="radio" aria-checked="false" tabindex="0">
+              <div style="font-size:18px">🆓</div>
+              <div style="font-size:12px;font-weight:700">Grátis</div>
+              <div style="font-size:10px;color:var(--muted)">0% (sem venda)</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="optional-toggle" onclick="toggleOptional('ml-opt-margem')" role="button" tabindex="0" aria-expanded="false" id="ml-opt-margem-toggle">
+          <span class="arrow">▶</span>
+          ⚙️ Custos Adicionais (opcional)
+        </div>
+        <div class="optional-section" id="ml-opt-margem">
+          <div class="form-grid" style="margin-bottom:14px">
+            <div class="field">
+              <label for="ml-m-embalagem">Embalagem (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="ml-m-embalagem" placeholder="0,00" min="0" step="0.01" aria-label="Custo de embalagem" oninput="validateNumber(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ml-m-outros">Outros Custos (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="ml-m-outros" placeholder="0,00" min="0" step="0.01" aria-label="Outros custos" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-label">Frete pago pelo vendedor</div>
+              <div class="toggle-sub">Inclua o valor abaixo</div>
+            </div>
+            <label class="toggle" aria-label="Frete pago pelo vendedor">
+              <input type="checkbox" id="ml-m-frete-toggle" onchange="toggleFreteField('ml-m-frete-wrap')">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div id="ml-m-frete-wrap" style="display:none;margin-top:10px">
+            <div class="field">
+              <label for="ml-m-frete">Custo do Frete (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="ml-m-frete" placeholder="0,00" min="0" step="0.01" aria-label="Custo do frete" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc ml" onclick="calcML('margem')">🧾 Calcular Minha Margem Agora</button>
+      <button class="btn-clear" onclick="limparML('margem')">↺ Limpar</button>
+    </div>
+
+    <!-- MODO: PREÇO IDEAL ML -->
+    <div id="ml-form-preco" style="display:none">
+      <div class="card">
+        <div class="card-title">
+          <div class="step-badge badge-ml">1</div>
+          Custos do Produto
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ml-p-custo">Custo do Produto (R$) *</label>
+            <div class="input-wrap">
+              <span class="input-prefix">R$</span>
+              <input type="number" id="ml-p-custo" placeholder="0,00" min="0" step="0.01" aria-label="Custo do produto" oninput="validateNumber(this)">
+            </div>
+            <span class="field-hint">Quanto pagou no fornecedor</span>
+            <span class="field-error" id="ml-p-custo-err">Valor deve ser maior ou igual a zero</span>
+          </div>
+          <div class="field">
+            <label for="ml-p-margem">Margem Desejada (%) *</label>
+            <div class="input-wrap">
+              <input type="number" id="ml-p-margem" placeholder="0" min="0" max="100" step="0.1" class="suffix-input" aria-label="Margem desejada" oninput="validateNumber(this)">
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="field-hint">Quanto % de lucro quer ter</span>
+            <span class="field-error" id="ml-p-margem-err">Valor deve estar entre 0 e 100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom:12px">
+          <div class="step-badge badge-ml">2</div>
+          Tipo de Anúncio
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px" role="radiogroup" aria-label="Tipo de anúncio">
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-p-tipo" value="classico" checked style="display:none" id="ml-p-classico" aria-label="Anúncio Clássico">
+            <div class="anuncio-opt selected-ml" data-id="ml-p-classico" onclick="selectAnuncio(this)" role="radio" aria-checked="true" tabindex="0">
+              <div style="font-size:18px">📋</div>
+              <div style="font-size:12px;font-weight:700">Clássico</div>
+              <div style="font-size:10px;color:var(--muted)">11%</div>
+            </div>
+          </label>
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-p-tipo" value="premium" style="display:none" id="ml-p-premium" aria-label="Anúncio Premium">
+            <div class="anuncio-opt" data-id="ml-p-premium" onclick="selectAnuncio(this)" role="radio" aria-checked="false" tabindex="0">
+              <div style="font-size:18px">⭐</div>
+              <div style="font-size:12px;font-weight:700">Premium</div>
+              <div style="font-size:10px;color:var(--muted)">17%</div>
+            </div>
+          </label>
+          <label style="cursor:pointer">
+            <input type="radio" name="ml-p-tipo" value="gratis" style="display:none" id="ml-p-gratis" aria-label="Anúncio Grátis">
+            <div class="anuncio-opt" data-id="ml-p-gratis" onclick="selectAnuncio(this)" role="radio" aria-checked="false" tabindex="0">
+              <div style="font-size:18px">🆓</div>
+              <div style="font-size:12px;font-weight:700">Grátis</div>
+              <div style="font-size:10px;color:var(--muted)">0% (sem venda)</div>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="optional-toggle" onclick="toggleOptional('ml-opt-preco')" role="button" tabindex="0" aria-expanded="false" id="ml-opt-preco-toggle">
+          <span class="arrow">▶</span>
+          ⚙️ Custos Adicionais (opcional)
+        </div>
+        <div class="optional-section" id="ml-opt-preco">
+          <div class="form-grid">
+            <div class="field">
+              <label for="ml-p-embalagem">Embalagem (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="ml-p-embalagem" placeholder="0,00" min="0" step="0.01" aria-label="Custo de embalagem" oninput="validateNumber(this)">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ml-p-frete">Frete (R$)</label>
+              <div class="input-wrap">
+                <span class="input-prefix">R$</span>
+                <input type="number" id="ml-p-frete" placeholder="0,00" min="0" step="0.01" aria-label="Custo do frete" oninput="validateNumber(this)">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-calc ml" onclick="calcML('preco')">💰 Calcular Meu Preço Ideal</button>
+      <button class="btn-clear" onclick="limparML('preco')">↺ Limpar</button>
+    </div>
+
+    <!-- RESULTADOS ML -->
+    <div class="results-card" id="ml-resultado"></div>
+
+    <!-- SIMULAÇÃO ML -->
+    <div class="simulation-card" id="ml-simulacao">
+      <div class="sim-title">📊 Simulador: "E se eu mudar o preço?"</div>
+      <div class="sim-slider-wrap">
+        <label>Ajuste o preço de venda: <span id="ml-sim-valor" style="font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--ml-dark)"></span></label>
+        <input type="range" class="sim-slider" id="ml-sim-slider" min="0" max="1000" step="1" oninput="runSimulacao('ml')">
+      </div>
+      <div class="sim-values">
+        <div class="sim-val-box">
+          <div class="sv-label">Lucro</div>
+          <div class="sv-value" id="ml-sim-lucro">—</div>
+        </div>
+        <div class="sim-val-box">
+          <div class="sv-label">Margem %</div>
+          <div class="sv-value" id="ml-sim-margem">—</div>
+        </div>
+        <div class="sim-val-box">
+          <div class="sv-label">Comissão</div>
+          <div class="sv-value" id="ml-sim-comissao">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HISTÓRICO ML -->
+    <div class="history-card" id="ml-historico">
+      <div class="history-header">
+        <div class="history-title">🕐 Histórico de Cálculos</div>
+        <button class="history-clear" onclick="clearHistory('ml')">Limpar</button>
+      </div>
+      <div id="ml-historico-list"></div>
+    </div>
+
+    <!-- TABELA ML -->
+    <div class="table-card">
+      <div class="table-header">
+        <span>📊</span>
+        <h3>Taxas Mercado Livre 2026</h3>
+        <span class="badge-new">Novo</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Tipo de Anúncio</th><th>Comissão %</th><th>Frete Grátis</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>📋 Clássico</td><td><span class="tag-comissao ml">11%</span></td><td>Não obrigatório</td></tr>
+          <tr><td>⭐ Premium</td><td><span class="tag-comissao ml">17%</span></td><td>Obrigatório</td></tr>
+          <tr><td>🆓 Grátis</td><td><span class="tag-comissao ml">0%</span></td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="table-note">* Anúncios Premium exigem frete grátis para o comprador — inclua esse custo nos seus cálculos.</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- SEÇÃO FERRAMENTAS RECOMENDADAS -->
+<section id="ferramentas" style="background: linear-gradient(135deg, #1A1D23 0%, #2D3748 100%); padding: 48px 20px 60px;">
+  <div style="max-width: 780px; margin: 0 auto;">
+    <div style="text-align:center; margin-bottom: 32px;">
+      <div style="display:inline-block; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 20px; padding: 6px 16px; font-size: 12px; font-weight: 600; color: #9CA3AF; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;">🛠️ Ferramentas Recomendadas</div>
+      <h2 style="color: white; font-size: 26px; font-weight: 800; margin-bottom: 8px;">Potencialize suas vendas</h2>
+      <p style="color: #9CA3AF; font-size: 14px; max-width: 440px; margin: 0 auto;">Ferramentas que todo vendedor de marketplace precisa para escalar o negócio</p>
+    </div>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+      <div class="ferr-card">
+        <div class="ferr-header">
+          <div class="ferr-icon" style="background: linear-gradient(135deg, #FF6B35, #F7C948);">💼</div>
+          <div>
+            <div class="ferr-name">Bling ERP</div>
+            <div class="ferr-badge" style="background:#FF6B3520; color:#FF6B35;">ERP + NF-e</div>
+          </div>
+        </div>
+        <p class="ferr-desc">Emita notas fiscais, controle estoque e gerencie pedidos da Shopee e Mercado Livre em um só lugar. Integra com mais de 250 marketplaces.</p>
+        <div class="ferr-comissao">💰 Afiliado: 10% recorrente por 12 meses</div>
+        <a href="https://www.bling.com.br/programa-de-parceiros" target="_blank" class="ferr-btn" style="background: linear-gradient(135deg, #FF6B35, #F7C948); color: #1A1D23;">Testar Grátis → <span class="ferr-tag">Afiliado disponível</span></a>
+      </div>
+      <div class="ferr-card">
+        <div class="ferr-header">
+          <div class="ferr-icon" style="background: linear-gradient(135deg, #00B4D8, #0077B6);">🛍️</div>
+          <div>
+            <div class="ferr-name">Nuvemshop</div>
+            <div class="ferr-badge" style="background:#00B4D820; color:#0077B6;">Loja Virtual</div>
+          </div>
+        </div>
+        <p class="ferr-desc">Crie sua própria loja online e venda sem pagar comissão para marketplace. Integra com Shopee, ML, Instagram e muito mais. Líder na América Latina.</p>
+        <div class="ferr-comissao">💰 Afiliado: comissão nas 2 primeiras mensalidades</div>
+        <a href="https://www.nuvemshop.com.br/parceiros" target="_blank" class="ferr-btn" style="background: linear-gradient(135deg, #00B4D8, #0077B6); color: white;">Criar Loja Grátis → <span class="ferr-tag">Afiliado disponível</span></a>
+      </div>
+      <div class="ferr-card">
+        <div class="ferr-header">
+          <div class="ferr-icon" style="background: linear-gradient(135deg, #7C3AED, #4F46E5);">📦</div>
+          <div>
+            <div class="ferr-name">Tiny ERP (Olist)</div>
+            <div class="ferr-badge" style="background:#7C3AED20; color:#7C3AED;">Gestão de Vendas</div>
+          </div>
+        </div>
+        <p class="ferr-desc">Sistema ERP focado em e-commerce. Gerencie pedidos, estoque e emita NF-e com integração nativa para Shopee, Mercado Livre e Amazon.</p>
+        <div class="ferr-comissao">🆓 Teste gratuito por 2 meses</div>
+        <a href="https://tiny.com.br" target="_blank" class="ferr-btn" style="background: linear-gradient(135deg, #7C3AED, #4F46E5); color: white;">Testar Grátis →</a>
+      </div>
+      <div class="ferr-card">
+        <div class="ferr-header">
+          <div class="ferr-icon" style="background: linear-gradient(135deg, #00B86B, #059669);">🚚</div>
+          <div>
+            <div class="ferr-name">Melhor Envio</div>
+            <div class="ferr-badge" style="background:#00B86B20; color:#059669;">Frete & Logística</div>
+          </div>
+        </div>
+        <p class="ferr-desc">Compare fretes de Correios, JadLog, Loggi e outros em segundos. Reduza o custo de envio e aumente sua margem de lucro nas vendas.</p>
+        <div class="ferr-comissao">🆓 Gratuito para começar a usar</div>
+        <a href="https://melhorenvio.com.br" target="_blank" class="ferr-btn" style="background: linear-gradient(135deg, #00B86B, #059669); color: white;">Comparar Fretes →</a>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 20px; font-size: 11px; color: #6B7280;">* Alguns links acima são de programas de afiliados. Você não paga nada a mais — e nos ajuda a manter esse site gratuito. 🙏</p>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+let currentPlatform = 'shopee';
+let lastCalcData = { shopee: null, ml: null };
+const HISTORY_KEY = 'calcvendas_history';
+const THEME_KEY = 'calcvendas_theme';
+
+// ========== INICIALIZAÇÃO ==========
+function init() {
+  loadTheme();
+  loadHistory('shopee');
+  loadHistory('ml');
+  // Inicializa seleção do primeiro anúncio
+  document.querySelectorAll('[id$="-classico"]').forEach(el => {
+    const opt = el.closest('label')?.querySelector('.anuncio-opt');
+    if (opt) opt.classList.add('selected-ml');
+  });
+  // Keyboard support para toggles
+  document.querySelectorAll('.optional-toggle').forEach(t => {
+    t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); t.click(); } });
+  });
+}
+
+// ========== TEMA ==========
+function toggleTheme() {
+  const html = document.documentElement;
+  const btn = document.getElementById('theme-toggle');
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  btn.textContent = next === 'dark' ? '☀️' : '🌙';
+  localStorage.setItem(THEME_KEY, next);
+}
+
+function loadTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const theme = saved || (prefersDark ? 'dark' : 'light');
+  if (theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('theme-toggle').textContent = '☀️';
+  }
+}
+
+// ========== VALIDAÇÃO ==========
+function validateNumber(input) {
+  const val = parseFloat(input.value);
+  const errId = input.id + '-err';
+  const errEl = document.getElementById(errId);
+  let isValid = true;
+
+  if (input.value !== '' && input.value !== '-') {
+    if (input.min !== '' && val < parseFloat(input.min)) isValid = false;
+    if (input.max !== '' && val > parseFloat(input.max)) isValid = false;
+    if (val < 0) isValid = false;
+  }
+
+  if (!isValid && input.value !== '') {
+    input.classList.add('error');
+    if (errEl) errEl.classList.add('show');
+  } else {
+    input.classList.remove('error');
+    if (errEl) errEl.classList.remove('show');
+  }
+  return isValid;
+}
+
+function validateForm(ids) {
+  let valid = true;
+  ids.forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const val = parseFloat(el.value);
+    if (isNaN(val) || val < 0 || (el.max && val > parseFloat(el.max))) {
+      valid = false;
+      el.classList.add('error');
+      const errEl = document.getElementById(id + '-err');
+      if (errEl) errEl.classList.add('show');
+    }
+  });
+  return valid;
+}
+
+// ========== PLATAFORMA E MODO ==========
+function switchPlatform(p) {
+  currentPlatform = p;
+  document.querySelectorAll('.platform-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + p).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.className = 'nav-tab');
+  event.target.className = 'nav-tab active-' + p;
+  document.documentElement.style.setProperty('--active-color', p === 'shopee' ? 'var(--shopee)' : 'var(--ml-dark)');
+}
+
+function switchMode(plat, mode) {
+  ['margem','preco'].forEach(m => {
+    document.getElementById(plat + '-form-' + m).style.display = m === mode ? 'block' : 'none';
+    const btn = document.getElementById(plat + '-btn-' + m);
+    btn.className = 'mode-btn' + (m === mode ? ' active ' + plat : '');
+  });
+  document.getElementById(plat + '-resultado').classList.remove('show');
+  document.getElementById(plat + '-simulacao').classList.remove('show');
+}
+
+function toggleOptional(id) {
+  const sec = document.getElementById(id);
+  const tog = sec.previousElementSibling;
+  sec.classList.toggle('open');
+  tog.classList.toggle('open');
+  tog.setAttribute('aria-expanded', sec.classList.contains('open'));
+}
+
+function toggleFreteField(id) {
+  const wrap = document.getElementById(id);
+  wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+}
+
+function selectAnuncio(el) {
+  const container = el.closest('.card');
+  container.querySelectorAll('.anuncio-opt').forEach(o => {
+    o.classList.remove('selected-ml');
+    o.setAttribute('aria-checked', 'false');
+  });
+  el.classList.add('selected-ml');
+  el.setAttribute('aria-checked', 'true');
+  const radioId = el.dataset.id;
+  document.getElementById(radioId).checked = true;
+}
+
+// ========== FORMATAÇÃO E UTILIDADES ==========
+function round2(v) {
+  return Math.round(v * 100) / 100;
+}
+
+function fmt(v) {
+  const abs = Math.abs(v);
+  return 'R$ ' + abs.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function getShopeeComissao(preco) {
+  if (preco < 80) return { perc: 0.20, fixa: 4.00 };
+  if (preco < 100) return { perc: 0.14, fixa: 16.00 };
+  if (preco < 200) return { perc: 0.14, fixa: 20.00 };
+  if (preco < 500) return { perc: 0.14, fixa: 26.00 };
+  return { perc: 0.14, fixa: 26.00 };
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ========== HISTÓRICO ==========
+function getHistory(plat) {
+  try {
+    const raw = localStorage.getItem(HISTORY_KEY + '_' + plat);
+    return raw ? JSON.parse(raw) : [];
+  } catch { return []; }
+}
+
+function saveHistory(plat, item) {
+  let hist = getHistory(plat);
+  hist.unshift({ ...item, timestamp: Date.now() });
+  if (hist.length > 10) hist = hist.slice(0, 10);
+  localStorage.setItem(HISTORY_KEY + '_' + plat, JSON.stringify(hist));
+  renderHistory(plat);
+}
+
+function clearHistory(plat) {
+  localStorage.removeItem(HISTORY_KEY + '_' + plat);
+  renderHistory(plat);
+  showToast('Histórico limpo!');
+}
+
+function loadHistory(plat) {
+  renderHistory(plat);
+}
+
+function renderHistory(plat) {
+  const hist = getHistory(plat);
+  const container = document.getElementById(plat + '-historico');
+  const list = document.getElementById(plat + '-historico-list');
+
+  if (hist.length === 0) {
+    container.classList.remove('show');
+    return;
+  }
+
+  container.classList.add('show');
+  list.innerHTML = hist.map((h, i) => {
+    const isLucro = h.lucro > 0.01;
+    const isPrejuizo = h.lucro < -0.01;
+    const modeLabel = h.mode === 'margem' ? 'Margem' : 'Preço Ideal';
+    return `<div class="history-item" onclick="restoreHistory('${plat}', ${i})">
+      <div class="history-info">
+        <div class="history-plat ${plat}">${plat === 'shopee' ? '🛍️ Shopee' : '🛒 Mercado Livre'}</div>
+        <div class="history-mode">${modeLabel} — ${new Date(h.timestamp).toLocaleDateString('pt-BR')}</div>
+      </div>
+      <div class="history-val ${isLucro ? 'pos' : isPrejuizo ? 'neg' : ''}">${fmt(h.lucro)}</div>
+    </div>`;
+  }).join('');
+}
+
+function restoreHistory(plat, idx) {
+  const hist = getHistory(plat);
+  if (!hist[idx]) return;
+  const h = hist[idx];
+
+  // Preenche os campos
+  if (h.mode === 'margem') {
+    document.getElementById(plat + '-m-custo').value = h.custo || '';
+    document.getElementById(plat + '-m-preco').value = h.preco || '';
+    document.getElementById(plat + '-m-embalagem').value = h.embalagem || '';
+    document.getElementById(plat + '-m-outros').value = h.outros || '';
+    if (plat === 'shopee') {
+      document.getElementById('s-m-cpf').checked = h.cpf || false;
+      document.getElementById('s-m-frete-toggle').checked = h.frete > 0;
+      if (h.frete > 0) {
+        document.getElementById('s-m-frete-wrap').style.display = 'block';
+        document.getElementById('s-m-frete').value = h.frete;
+      }
+    } else {
+      document.getElementById('ml-m-frete-toggle').checked = h.frete > 0;
+      if (h.frete > 0) {
+        document.getElementById('ml-m-frete-wrap').style.display = 'block';
+        document.getElementById('ml-m-frete').value = h.frete;
+      }
+    }
+    if (plat === 'ml' && h.tipo) {
+      const radio = document.getElementById('ml-m-' + h.tipo);
+      if (radio) {
+        radio.checked = true;
+        const opt = document.querySelector('[data-id="ml-m-' + h.tipo + '"]');
+        if (opt) selectAnuncio(opt);
+      }
+    }
+    if (plat === 'shopee') calcShopee('margem');
+    else calcML('margem');
+  } else {
+    document.getElementById(plat + '-p-custo').value = h.custo || '';
+    document.getElementById(plat + '-p-margem').value = h.margemDesejada || '';
+    document.getElementById(plat + '-p-embalagem').value = h.embalagem || '';
+    document.getElementById(plat + '-p-frete').value = h.frete || '';
+    if (plat === 'shopee') {
+      document.getElementById('s-p-cpf').checked = h.cpf || false;
+    }
+    if (plat === 'ml' && h.tipo) {
+      const radio = document.getElementById('ml-p-' + h.tipo);
+      if (radio) {
+        radio.checked = true;
+        const opt = document.querySelector('[data-id="ml-p-' + h.tipo + '"]');
+        if (opt) selectAnuncio(opt);
+      }
+    }
+    if (plat === 'shopee') calcShopee('preco');
+    else calcML('preco');
+  }
+  showToast('Cálculo restaurado do histórico!');
+}
+
+// ========== EXPORTAÇÃO ==========
+function exportResult(plat, format) {
+  const data = lastCalcData[plat];
+  if (!data) { showToast('Faça um cálculo primeiro!'); return; }
+
+  if (format === 'txt') {
+    const lines = [
+      `=== RESULTADO CALCVENDAS — ${plat.toUpperCase()} ===`,
+      ``,
+      `Modo: ${data.mode === 'margem' ? 'Calcular Margem' : 'Calcular Preço Ideal'}`,
+      `Preço de Venda: ${fmt(data.preco)}`,
+      `Lucro Líquido: ${fmt(data.lucro)}`,
+      `Margem: ${data.margemPerc.toFixed(2)}%`,
+      `Break-even: ${fmt(data.breakEven)}`,
+      ``,
+      `--- DETALHAMENTO ---`,
+    ];
+    data.breakdown.forEach(row => {
+      lines.push(`${row.label}: ${fmt(Math.abs(row.val))}${row.type === 'neg' && !row.total ? ' (despesa)' : ''}`);
+    });
+    lines.push(``, `Gerado em: ${new Date().toLocaleString('pt-BR')}`, `calcvendas.com.br`);
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `calcvendas-${plat}-${Date.now()}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Resultado exportado!');
+  } else if (format === 'csv') {
+    const rows = [['Item', 'Valor']];
+    data.breakdown.forEach(row => {
+      rows.push([row.label, row.val.toFixed(2).replace('.', ',')]);
+    });
+    rows.push(['Lucro Líquido', data.lucro.toFixed(2).replace('.', ',')]);
+    rows.push(['Margem %', data.margemPerc.toFixed(2).replace('.', ',')]);
+    rows.push(['Break-even', data.breakEven.toFixed(2).replace('.', ',')]);
+
+    const csv = rows.map(r => r.map(c => `"${c}"`).join(';')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `calcvendas-${plat}-${Date.now()}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('CSV exportado!');
+  }
+}
+
+// ========== SIMULAÇÃO ==========
+function setupSimulacao(plat, custo, embalagem, frete, cpf, outros, tipo) {
+  const slider = document.getElementById(plat + '-sim-slider');
+  const simCard = document.getElementById(plat + '-simulacao');
+  simCard.classList.add('show');
+
+  // Define range do slider baseado no preço
+  const min = Math.max(1, round2(custo * 0.5));
+  const max = round2(custo * 3);
+  slider.min = min;
+  slider.max = max;
+  slider.value = lastCalcData[plat]?.preco || round2(custo * 1.5);
+
+  // Salva dados para simulação
+  simCard.dataset.custo = custo;
+  simCard.dataset.embalagem = embalagem || 0;
+  simCard.dataset.frete = frete || 0;
+  simCard.dataset.cpf = cpf || 0;
+  simCard.dataset.outros = outros || 0;
+  simCard.dataset.tipo = tipo || '';
+
+  runSimulacao(plat);
+}
+
+function runSimulacao(plat) {
+  const slider = document.getElementById(plat + '-sim-slider');
+  const preco = parseFloat(slider.value);
+  const simCard = document.getElementById(plat + '-simulacao');
+
+  const custo = parseFloat(simCard.dataset.custo) || 0;
+  const embalagem = parseFloat(simCard.dataset.embalagem) || 0;
+  const frete = parseFloat(simCard.dataset.frete) || 0;
+  const cpf = parseFloat(simCard.dataset.cpf) || 0;
+  const outros = parseFloat(simCard.dataset.outros) || 0;
+
+  document.getElementById(plat + '-sim-valor').textContent = fmt(preco);
+
+  let lucro, margemPerc, comissaoVal;
+
+  if (plat === 'shopee') {
+    const com = getShopeeComissao(preco);
+    const taxaComissao = round2(preco * com.perc);
+    const taxaFixa = com.fixa;
+    const taxaCPF = cpf;
+    lucro = round2(preco - custo - embalagem - frete - outros - taxaComissao - taxaFixa - taxaCPF);
+    margemPerc = preco > 0 ? round2((lucro / preco) * 100) : 0;
+    comissaoVal = taxaComissao + taxaFixa + taxaCPF;
+  } else {
+    const tipo = simCard.dataset.tipo || 'classico';
+    const taxaML = tipo === 'premium' ? 0.17 : tipo === 'classico' ? 0.11 : 0;
+    const taxaComissao = round2(preco * taxaML);
+    lucro = round2(preco - custo - embalagem - frete - outros - taxaComissao);
+    margemPerc = preco > 0 ? round2((lucro / preco) * 100) : 0;
+    comissaoVal = taxaComissao;
+  }
+
+  const lucroEl = document.getElementById(plat + '-sim-lucro');
+  const margemEl = document.getElementById(plat + '-sim-margem');
+  const comissaoEl = document.getElementById(plat + '-sim-comissao');
+
+  lucroEl.textContent = fmt(lucro);
+  lucroEl.className = 'sv-value ' + (lucro > 0.01 ? 'pos' : lucro < -0.01 ? 'neg' : '');
+
+  margemEl.textContent = margemPerc.toFixed(1) + '%';
+  margemEl.className = 'sv-value ' + (margemPerc > 0 ? 'pos' : margemPerc < 0 ? 'neg' : '');
+
+  comissaoEl.textContent = fmt(comissaoVal);
+}
+
+// ========== SHOPEE ==========
+function calcShopee(mode) {
+  if (mode === 'margem') {
+    if (!validateForm(['s-m-custo', 's-m-preco'])) {
+      showToast('Corrija os campos destacados em vermelho!');
+      return;
+    }
+
+    const custo = round2(parseFloat(document.getElementById('s-m-custo').value) || 0);
+    const preco = round2(parseFloat(document.getElementById('s-m-preco').value) || 0);
+    const embalagem = round2(parseFloat(document.getElementById('s-m-embalagem').value) || 0);
+    const outros = round2(parseFloat(document.getElementById('s-m-outros').value) || 0);
+    const cpf = document.getElementById('s-m-cpf').checked ? 3 : 0;
+    const frete = document.getElementById('s-m-frete-toggle').checked ? round2(parseFloat(document.getElementById('s-m-frete').value) || 0) : 0;
+
+    if (!custo || !preco) { showToast('Preencha o custo e o preço de venda!'); return; }
+
+    const com = getShopeeComissao(preco);
+    const taxaComissao = round2(preco * com.perc);
+    const taxaFixa = com.fixa;
+    const taxaCPF = cpf;
+    const totalCustos = round2(custo + embalagem + outros + frete + taxaComissao + taxaFixa + taxaCPF);
+    const lucro = round2(preco - totalCustos);
+    const margemPerc = preco > 0 ? round2((lucro / preco) * 100) : 0;
+    const custosFixos = round2(custo + embalagem + outros + frete + taxaCPF);
+
+    // Break-even corrigido: (custosFixos + taxaFixa) / (1 - perc)
+    const bePreco = round2((custosFixos + taxaFixa) / (1 - com.perc));
+
+    const data = {
+      mode, preco, lucro, margemPerc, breakEven: bePreco,
+      custo, embalagem, outros, frete, cpf: taxaCPF,
+      breakdown: [
+        { label: 'Preço de Venda', val: preco, type: 'pos' },
+        { label: 'Custo do Produto', val: -custo, type: 'neg' },
+        embalagem ? { label: 'Embalagem', val: -embalagem, type: 'neg' } : null,
+        frete ? { label: 'Frete', val: -frete, type: 'neg' } : null,
+        outros ? { label: 'Outros Custos', val: -outros, type: 'neg' } : null,
+        { label: `Comissão Shopee (${(com.perc*100).toFixed(0)}%)`, val: -taxaComissao, type: 'neg' },
+        { label: 'Tarifa Fixa Shopee', val: -taxaFixa, type: 'neg' },
+        taxaCPF ? { label: 'Taxa CPF (+450 pedidos)', val: -taxaCPF, type: 'neg' } : null,
+        { label: 'Lucro Líquido', val: lucro, type: lucro >= 0 ? 'pos' : 'neg', total: true },
+      ].filter(Boolean)
+    };
+
+    lastCalcData.shopee = data;
+    renderResultado('shopee', data);
+    saveHistory('shopee', { mode, preco, lucro, margemPerc, custo, embalagem, frete, cpf: taxaCPF, outros });
+    setupSimulacao('shopee', custo, embalagem, frete, taxaCPF, outros, '');
+
+  } else {
+    if (!validateForm(['s-p-custo', 's-p-margem'])) {
+      showToast('Corrija os campos destacados em vermelho!');
+      return;
+    }
+
+    const custo = round2(parseFloat(document.getElementById('s-p-custo').value) || 0);
+    const margemDesejada = round2(parseFloat(document.getElementById('s-p-margem').value) || 0);
+    const embalagem = round2(parseFloat(document.getElementById('s-p-embalagem').value) || 0);
+    const frete = round2(parseFloat(document.getElementById('s-p-frete').value) || 0);
+    const cpf = document.getElementById('s-p-cpf').checked ? 3 : 0;
+
+    if (!custo) { showToast('Preencha o custo do produto!'); return; }
+    if (margemDesejada >= 100) { showToast('Margem desejada deve ser menor que 100%!'); return; }
+
+    const custosFixos = round2(custo + embalagem + frete + cpf);
+    let precoIdeal = round2(custosFixos / (1 - (margemDesejada / 100) - 0.14) + 20);
+
+    // Iteração para convergência
+    for (let i = 0; i < 20; i++) {
+      const com = getShopeeComissao(precoIdeal);
+      const lucroDesejado = round2(precoIdeal * (margemDesejada / 100));
+      precoIdeal = round2(custosFixos + (precoIdeal * com.perc) + com.fixa + lucroDesejado);
+    }
+
+    const com = getShopeeComissao(precoIdeal);
+    const taxaComissao = round2(precoIdeal * com.perc);
+    const taxaFixa = com.fixa;
+    const lucro = round2(precoIdeal - custo - embalagem - frete - cpf - taxaComissao - taxaFixa);
+    const margemReal = precoIdeal > 0 ? round2((lucro / precoIdeal) * 100) : 0;
+    const bePreco = round2((custo + embalagem + frete + cpf + taxaFixa) / (1 - com.perc));
+
+    const data = {
+      mode, preco: precoIdeal, lucro, margemPerc: margemReal, breakEven: bePreco,
+      custo, embalagem, frete, cpf, margemDesejada,
+      breakdown: [
+        { label: 'Preço Sugerido de Venda', val: precoIdeal, type: 'pos' },
+        { label: 'Custo do Produto', val: -custo, type: 'neg' },
+        embalagem ? { label: 'Embalagem', val: -embalagem, type: 'neg' } : null,
+        frete ? { label: 'Frete', val: -frete, type: 'neg' } : null,
+        { label: `Comissão Shopee (${(com.perc*100).toFixed(0)}%)`, val: -taxaComissao, type: 'neg' },
+        { label: 'Tarifa Fixa Shopee', val: -taxaFixa, type: 'neg' },
+        cpf ? { label: 'Taxa CPF (+450 pedidos)', val: -cpf, type: 'neg' } : null,
+        { label: 'Lucro Líquido', val: lucro, type: lucro >= 0 ? 'pos' : 'neg', total: true },
+      ].filter(Boolean)
+    };
+
+    lastCalcData.shopee = data;
+    renderResultado('shopee', data);
+    saveHistory('shopee', { mode, preco: precoIdeal, lucro, margemPerc: margemReal, custo, embalagem, frete, cpf, margemDesejada });
+    setupSimulacao('shopee', custo, embalagem, frete, cpf, 0, '');
+  }
+}
+
+// ========== MERCADO LIVRE ==========
+function calcML(mode) {
+  const tipoKey = mode === 'margem' ? 'ml-m-tipo' : 'ml-p-tipo';
+  const tipoVal = document.querySelector(`input[name="${tipoKey}"]:checked`)?.value || 'classico';
+  const taxaML = tipoVal === 'premium' ? 0.17 : tipoVal === 'classico' ? 0.11 : 0;
+
+  if (mode === 'margem') {
+    if (!validateForm(['ml-m-custo', 'ml-m-preco'])) {
+      showToast('Corrija os campos destacados em vermelho!');
+      return;
+    }
+
+    const custo = round2(parseFloat(document.getElementById('ml-m-custo').value) || 0);
+    const preco = round2(parseFloat(document.getElementById('ml-m-preco').value) || 0);
+    const embalagem = round2(parseFloat(document.getElementById('ml-m-embalagem').value) || 0);
+    const outros = round2(parseFloat(document.getElementById('ml-m-outros').value) || 0);
+    const frete = document.getElementById('ml-m-frete-toggle').checked ? round2(parseFloat(document.getElementById('ml-m-frete').value) || 0) : 0;
+
+    if (!custo || !preco) { showToast('Preencha o custo e o preço de venda!'); return; }
+
+    const taxaComissao = round2(preco * taxaML);
+    const totalCustos = round2(custo + embalagem + outros + frete + taxaComissao);
+    const lucro = round2(preco - totalCustos);
+    const margemPerc = preco > 0 ? round2((lucro / preco) * 100) : 0;
+    const bePreco = taxaML < 1 ? round2((custo + embalagem + outros + frete) / (1 - taxaML)) : 0;
+
+    const data = {
+      mode, preco, lucro, margemPerc, breakEven: bePreco, tipo: tipoVal,
+      custo, embalagem, outros, frete,
+      breakdown: [
+        { label: 'Preço de Venda', val: preco, type: 'pos' },
+        { label: 'Custo do Produto', val: -custo, type: 'neg' },
+        embalagem ? { label: 'Embalagem', val: -embalagem, type: 'neg' } : null,
+        frete ? { label: 'Frete', val: -frete, type: 'neg' } : null,
+        outros ? { label: 'Outros Custos', val: -outros, type: 'neg' } : null,
+        taxaML > 0 ? { label: `Comissão ML (${(taxaML*100).toFixed(0)}% — ${tipoVal})`, val: -taxaComissao, type: 'neg' } : null,
+        { label: 'Lucro Líquido', val: lucro, type: lucro >= 0 ? 'pos' : 'neg', total: true },
+      ].filter(Boolean)
+    };
+
+    lastCalcData.ml = data;
+    renderResultado('ml', data);
+    saveHistory('ml', { mode, preco, lucro, margemPerc, custo, embalagem, frete, outros, tipo: tipoVal });
+    setupSimulacao('ml', custo, embalagem, frete, 0, outros, tipoVal);
+
+  } else {
+    if (!validateForm(['ml-p-custo', 'ml-p-margem'])) {
+      showToast('Corrija os campos destacados em vermelho!');
+      return;
+    }
+
+    const custo = round2(parseFloat(document.getElementById('ml-p-custo').value) || 0);
+    const margemDesejada = round2(parseFloat(document.getElementById('ml-p-margem').value) || 0);
+    const embalagem = round2(parseFloat(document.getElementById('ml-p-embalagem').value) || 0);
+    const frete = round2(parseFloat(document.getElementById('ml-p-frete').value) || 0);
+
+    if (!custo) { showToast('Preencha o custo do produto!'); return; }
+    if (margemDesejada >= 100) { showToast('Margem desejada deve ser menor que 100%!'); return; }
+
+    const custosFixos = round2(custo + embalagem + frete);
+    const denominador = 1 - taxaML - (margemDesejada / 100);
+    if (denominador <= 0) { showToast('Margem + comissão excede 100%! Reduza a margem desejada.'); return; }
+
+    const precoIdeal = round2(custosFixos / denominador);
+    const taxaComissao = round2(precoIdeal * taxaML);
+    const lucro = round2(precoIdeal - custo - embalagem - frete - taxaComissao);
+    const margemReal = precoIdeal > 0 ? round2((lucro / precoIdeal) * 100) : 0;
+    const bePreco = taxaML < 1 ? round2(custosFixos / (1 - taxaML)) : 0;
+
+    const data = {
+      mode, preco: precoIdeal, lucro, margemPerc: margemReal, breakEven: bePreco, tipo: tipoVal,
+      custo, embalagem, frete, margemDesejada,
+      breakdown: [
+        { label: 'Preço Sugerido de Venda', val: precoIdeal, type: 'pos' },
+        { label: 'Custo do Produto', val: -custo, type: 'neg' },
+        embalagem ? { label: 'Embalagem', val: -embalagem, type: 'neg' } : null,
+        frete ? { label: 'Frete', val: -frete, type: 'neg' } : null,
+        taxaML > 0 ? { label: `Comissão ML (${(taxaML*100).toFixed(0)}% — ${tipoVal})`, val: -taxaComissao, type: 'neg' } : null,
+        { label: 'Lucro Líquido', val: lucro, type: lucro >= 0 ? 'pos' : 'neg', total: true },
+      ].filter(Boolean)
+    };
+
+    lastCalcData.ml = data;
+    renderResultado('ml', data);
+    saveHistory('ml', { mode, preco: precoIdeal, lucro, margemPerc: margemReal, custo, embalagem, frete, margemDesejada, tipo: tipoVal });
+    setupSimulacao('ml', custo, embalagem, frete, 0, 0, tipoVal);
+  }
+}
+
+// ========== RENDERIZAÇÃO ==========
+function renderResultado(plat, data) {
+  const { mode, preco, lucro, margemPerc, breakEven, breakdown } = data;
+  const isLucro = lucro > 0.01;
+  const isPrejuizo = lucro < -0.01;
+
+  let heroHTML = '';
+  if (mode === 'preco') {
+    heroHTML = `
+      <div class="result-block ${plat === 'shopee' ? 'orange' : 'blue'}">
+        <span class="result-label">💡 Preço Sugerido</span>
+        <span class="result-value">${fmt(preco)}</span>
+        <span class="result-sub">Preço ideal de venda</span>
+      </div>
+      <div class="result-block ${isLucro ? 'green' : 'red'}">
+        <span class="result-label">💰 Lucro Líquido</span>
+        <span class="result-value ${isLucro ? 'positive' : 'negative'}">${fmt(lucro)}</span>
+        <span class="result-sub">${margemPerc.toFixed(1)}% de margem</span>
+      </div>`;
+  } else {
+    heroHTML = `
+      <div class="result-block ${isLucro ? 'green' : 'red'}">
+        <span class="result-label">💰 Lucro Líquido</span>
+        <span class="result-value ${isLucro ? 'positive' : 'negative'}">${fmt(lucro)}</span>
+        <span class="result-sub">${margemPerc.toFixed(1)}% de margem</span>
+      </div>
+      <div class="result-block neutral">
+        <span class="result-label">📊 Margem %</span>
+        <span class="result-value ${isLucro ? 'positive' : 'negative'}">${margemPerc.toFixed(2)}%</span>
+        <span class="result-sub">Sobre o preço de venda</span>
+      </div>`;
+  }
+
+  heroHTML += `
+    <div class="result-block neutral" style="grid-column: span 2">
+      <span class="result-label">⚖️ Ponto de Equilíbrio (Break-even)</span>
+      <span class="result-value">${fmt(breakEven)}</span>
+      <span class="result-sub">Preço mínimo para não ter prejuízo</span>
+    </div>`;
+
+  let breakdownHTML = breakdown.map(row =>
+    `<div class="breakdown-row${row.total ? ' total' : ''}">
+      <span class="br-label">${row.label}</span>
+      <span class="br-val ${row.type === 'pos' ? 'pos' : 'neg'}">${fmt(Math.abs(row.val))}${row.type === 'neg' && !row.total ? ' ➖' : ''}</span>
+    </div>`
+  ).join('');
+
+  const statusEmoji = isLucro ? '🟢' : isPrejuizo ? '🔴' : '🟡';
+  const statusMsg = isLucro
+    ? `Ótimo! Você está tendo lucro de ${fmt(lucro)} nessa venda.`
+    : isPrejuizo
+    ? `Atenção! Você está tendo prejuízo de ${fmt(Math.abs(lucro))} nessa venda.`
+    : `Você está no ponto de equilíbrio. Sem lucro nem prejuízo.`;
+  const statusClass = isLucro ? 'lucro' : isPrejuizo ? 'prejuizo' : 'neutro';
+
+  const el = document.getElementById(plat + '-resultado');
+  el.innerHTML = `
+    <div class="result-title">📈 Resultado do Cálculo</div>
+    <div class="result-hero">${heroHTML}</div>
+    <div class="breakdown">
+      <div class="breakdown-title">Detalhamento</div>
+      ${breakdownHTML}
+    </div>
+    <div class="status-bar ${statusClass}">${statusEmoji} ${statusMsg}</div>
+    <div class="export-bar">
+      <button class="export-btn" onclick="exportResult('${plat}', 'txt')">📄 Exportar TXT</button>
+      <button class="export-btn" onclick="exportResult('${plat}', 'csv')">📊 Exportar CSV</button>
+    </div>`;
+  el.classList.add('show');
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ========== LIMPAR ==========
+function limparShopee(mode) {
+  ['s-m-custo','s-m-preco','s-m-embalagem','s-m-outros','s-m-frete',
+   's-p-custo','s-p-margem','s-p-embalagem','s-p-frete'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  document.querySelectorAll('#shopee-form-margem .field-error, #shopee-form-preco .field-error').forEach(e => e.classList.remove('show'));
+  document.getElementById('shopee-resultado').classList.remove('show');
+  document.getElementById('shopee-simulacao').classList.remove('show');
+  lastCalcData.shopee = null;
+}
+
+function limparML(mode) {
+  ['ml-m-custo','ml-m-preco','ml-m-embalagem','ml-m-outros','ml-m-frete',
+   'ml-p-custo','ml-p-margem','ml-p-embalagem','ml-p-frete'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.value = ''; el.classList.remove('error'); }
+  });
+  document.querySelectorAll('#ml-form-margem .field-error, #ml-form-preco .field-error').forEach(e => e.classList.remove('show'));
+  document.getElementById('ml-resultado').classList.remove('show');
+  document.getElementById('ml-simulacao').classList.remove('show');
+  lastCalcData.ml = null;
+}
+
+// Inicializa
+init();
+</script>
+</body>
+</html>
